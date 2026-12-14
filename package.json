@@ -19,9 +19,9 @@
   },
   "homepage": "https://github.com/Mizodeus/Battleship-Game#readme",
   "devDependencies": {
-    "@babel/core": "^8.1.2",
-    "@babel/preset-env": "^8.0.7",
-    "babel-jest": "^30.4.1",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-env": "^8.1.5",
+    "babel-jest": "^30.5.2",
     "jest": "^29.7.0"
   }
 }
