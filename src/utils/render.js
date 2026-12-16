@@ -1,4 +1,4 @@
-import cellToChar from "./cellToChar"
+import cellToChar from "./cellToChar.js"
 
 export default function render(gameboard, hideShips) {
     const header = '  | A B C D E F G H I J'
