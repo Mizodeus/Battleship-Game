@@ -2,8 +2,8 @@ import Player from "./Player.js";
 
 export default class Gamecontroller {
   constructor() {
-    this.playerOne = new Player();
-    this.playerTwo = new Player();
+    this.playerOne = new Player("Player One");
+    this.playerTwo = new Player("Player Two");
     this.players = [this.playerOne, this.playerTwo];
     this.activePlayer = this.players[0];
     this.gameOver = false;

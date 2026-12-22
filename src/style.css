@@ -4,12 +4,39 @@
   padding: 0;
 }
 
+:root {
+  --color-bg: #111827;
+  --color-surface: #1E293B;
+  --color-surface-secondary: #334155;
+
+  --color-border: #475569;
+
+  --color-text: #E2E8F0;
+  --color-text-secondary: #94A3B8;
+
+  --color-accent: #22D3EE;
+  --color-accent-hover: #0E7490;
+
+  --color-empty: #334155;
+  --color-ship: #64748B;
+  --color-miss: #1E3A5F;
+  --color-hit: #B45353;
+  --color-sunk: #7F1D35;
+
+  --color-success: #34D399;
+  --color-danger: #F87171;
+  --color-warning: #FBBF24;
+}
+
 body {
   min-width: 100%;
   min-height: 100vh;
 
   display: flex;
   flex-direction: column;
+  color: var(--color-text);
+
+  font-family: "Rajdhani", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 header {
@@ -17,43 +44,153 @@ header {
 
   display: flex;
   flex-direction: column;
+  background: var(--color-surface);
+  padding: 0.2em;
 }
 
 header .container {
+  display: flex;
+  justify-content: space-between;
   padding: 0.25em 2em;
 
   display: flex;
 }
 
 header .container .gameName {
+  font-family: "Zen Dots";
   font-size: 1.75rem;
+  font-weight: 700;
+  transform: scaleX(1.2);
+  transform-origin: left;
+  letter-spacing: 0.1em;
+}
+
+.restart {
+  font-family: "Zen Dots";
+  background: var(--color-accent);
+  border-radius: 5px;
+  border: 2px solid var(--color-accent-hover);
+  color: var(--color-bg);
+  padding: 0.5em 2em;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.restart:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-text-secondary);
+  transition: 0.1s;
+  cursor: pointer;
 }
 
 .content {
   flex: 1;
   display: flex;
   flex-direction: row;
+  background: var(--color-bg);
 }
 
 .playerOne,
 .playerTwo {
+  margin-top: 3rem;
   display: flex;
   flex-direction: column;
   flex: 1;
   align-items: center;
 }
 
+.board-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.coordinates {
+  display: grid;
+  gap: 3px;
+}
+
+.coordinates--top {
+  grid-template-columns: repeat(10, 1fr);
+  height: 1.5rem;
+  margin-left: 28px;
+  width: 25em;
+}
+
+.board-content {
+  display: flex;
+  gap: 5px;
+}
+
+.coordinates--left {
+  grid-template-rows: repeat(10, 1fr);
+  width: 23px;
+  flex-shrink: 0;
+  height: 25em;
+}
+
 .grid {
   width: 25em;
   height: 25em;
-  border: 1px solid;
+  border-radius: 5px;
+  border: 1px solid var(--color-border);
 
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
+  gap: 3px;
+}
+
+.coordinate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-text-secondary);
+  background: transparent;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  user-select: none;
 }
 
 .cell {
   aspect-ratio: 1;
-  border: 1px solid black;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background-color: var(--color-surface-secondary);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: background-color 0.15s ease;
+}
+
+/* Пустая клетка */
+.cell--empty {
+    background-color: var(--color-empty);
+}
+
+/* Корабль */
+.cell--ship {
+    background-color: var(--color-ship);
+}
+
+/* Промах */
+.cell--miss {
+    background-color: var(--color-miss);
+}
+
+/* Попадание */
+.cell--shot {
+    background-color: var(--color-hit);
+}
+
+/* Потопленный корабль */
+.cell--sunk {
+    background-color: var(--color-sunk);
+}
+
+footer {
+  background: var(--color-surface-secondary);
 }
